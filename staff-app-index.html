@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#172554">
+<title>Lions Squash Staff</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LSC Staff">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--navy:#172554;--gold:#D97757;--soft:#F8F2E8;--line:#ECE4D8;--muted:#5B6478;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#FFFDF8;color:var(--navy);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+h1{font-size:1.35rem;margin:0;white-space:nowrap}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-bottom:6px}.acts{display:flex;gap:8px}
+.muted{color:var(--muted);font-size:.92rem;margin:2px 0 14px}
+button,input{font:inherit}
+.btn{min-height:48px;border:0;border-radius:10px;padding:10px 18px;background:var(--gold);color:var(--navy);font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;border:1.5px solid var(--navy);min-height:44px;padding:6px 12px}
+.btn.warn{border-color:#9C2B1F;color:#9C2B1F}
+input[type=password]{width:100%;min-height:50px;padding:12px 14px;border:1px solid #CFC6B8;border-radius:10px;font-size:16px}
+label.chk{display:flex;align-items:center;gap:10px;margin:12px 0;min-height:44px}
+label.chk input{width:22px;height:22px}
+.lbl{font-weight:700;font-size:.9rem;margin:16px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px 0;margin-right:-16px;scrollbar-width:thin}
+.chips.wrapc{flex-wrap:wrap;overflow:visible;margin-right:0}
+.chip{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
+.slot{min-height:72px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:500;cursor:pointer;padding:8px}
+.slot small{display:block;font-size:.78rem;font-weight:700;margin-top:2px}
+.slot.bk{background:#FBE9E5;border-color:#F0C4BA;color:#9C3B2A}.slot.bk .t{text-decoration:line-through;text-decoration-thickness:2px}
+.slot:disabled{background:#F3EFE8;color:#6B7285;cursor:not-allowed}.slot.busy{opacity:.55}
+.note{padding:14px;border-radius:12px;background:var(--soft);color:var(--muted);font-size:.95rem}
+.err{color:#C0392B;min-height:1.4em;margin:8px 0 0;font-size:.95rem}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.toast button{background:none;border:0;color:#F6C9B8;font-weight:700;min-height:44px;padding:0 8px;cursor:pointer}.toast.bad{background:#9C2B1F}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+details{margin-top:26px;border:1px solid var(--line);border-radius:12px;padding:4px 14px;background:#fff}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}details input[type=password]{margin:6px 0}details .btn{margin:10px 0 14px;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="login">
+  <h1>Staff unlock</h1>
+  <p class="muted">Lions Squash Club. Enter your staff email and passcode.</p>
+  <form id="lf" novalidate>
+    <label class="sr" for="email">Staff email</label>
+    <input id="email" type="email" autocomplete="username" inputmode="email" placeholder="Staff email" maxlength="100" style="width:100%;min-height:50px;padding:12px 14px;border:1px solid #CFC6B8;border-radius:10px;font-size:16px;margin-bottom:10px">
+    <label class="sr" for="pass">Passcode</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="Passcode" maxlength="64">
+    <label class="chk"><input id="rem" type="checkbox">Stay unlocked on this phone for 14 days</label>
+    <button class="btn" type="submit" id="lbtn" style="width:100%">Unlock</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+</section>
+
+<section id="app" hidden>
+  <div class="top"><h1>Booked slots</h1><div class="acts"><button class="btn ghost" id="refresh" type="button">Refresh</button><button class="btn ghost" id="lock" type="button">Lock</button></div></div>
+  <p class="muted" id="status">Tap a slot to mark it booked. Tap again to open it.</p>
+  <p class="lbl" id="l-day">Day</p><div class="chips" id="dates" role="group" aria-labelledby="l-day"></div>
+  <p class="lbl" id="l-court">Court</p><div class="chips wrapc" id="courts" role="group" aria-labelledby="l-court"></div>
+  <p class="lbl" id="l-time">Time</p>
+  <div class="slots" id="slots" role="group" aria-labelledby="l-time"></div>
+  <p class="note" id="closed" hidden>Closed on Sundays.</p>
+  <details id="cp"><summary>Change passcode</summary>
+    <p class="muted" style="margin:0 0 6px">This also logs out every other phone.</p>
+    <label class="sr" for="cur">Current passcode</label><input id="cur" type="password" autocomplete="current-password" placeholder="Current passcode" maxlength="64">
+    <label class="sr" for="nw">New passcode</label><input id="nw" type="password" autocomplete="new-password" placeholder="New passcode (10+ characters)" maxlength="64">
+    <p class="err" id="cperr" role="alert"></p>
+    <button class="btn ghost warn" id="cpbtn" type="button">Change passcode</button>
+  </details>
+</section>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="undo" type="button" hidden>Undo</button></div>
+
+<script>
+(function(){
+"use strict";
+/* Do not run inside another page (clickjacking). Show a clear message instead of a blank page. */
+if(window.top!==window.self){document.body.textContent="";const p=document.createElement("p");p.style.padding="24px";p.textContent="For safety, open this page directly in your browser, not inside another page.";document.body.appendChild(p);return}
+
+/* Fill these 3 from Firebase (see the setup steps). The staff email must be all lowercase and match firestore.rules. */
+const FB_PROJECT="lions-squash-booking";
+const FB_KEY="AIzaSyBDZvKmj8aQEvUzAGgM_13gLQPiiE4bM74";   /* Replace with the "apiKey" value from Firebase (starts with AIza) */
+/* Staff emails are NOT written here on purpose: this file is public. Staff type their email at login; firestore.rules decides who is allowed. */
+
+const COURTS=["Court 1","Court 2"],HOURS=[6,7,8,9,16,17,18,19,20],TZ="Asia/Kolkata",DAYS=14,KEY="lsc_staff_fb",IDLE_MS=5*60*1000,STAY_MS=14*86400000;
+const AUTH="https://identitytoolkit.googleapis.com/v1/accounts:",TOKEN_URL="https://securetoken.googleapis.com/v1/token";
+const FS="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(FB_PROJECT)+"/databases/(default)/documents";
+const $=id=>document.getElementById(id),enc=encodeURIComponent;
+let S=null,email="",rem=false,until=0,BK=new Set(),sel={d:0,c:0},busy=false,toastT=0,lastUndo=null,lastAct=Date.now();
+
+function istNow(){const p={};new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hour12:false}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value});return{y:+p.year,m:+p.month,d:+p.day,h:(+p.hour)%24}}
+const day=i=>{const n=istNow();return new Date(Date.UTC(n.y,n.m-1,n.d+i))};
+const ymd=d=>d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+const dl=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const fmtH=h=>(h%12||12)+(h<12?" AM":" PM");
+const closed=i=>day(i).getUTCDay()===0;
+const key=(i,c,h)=>ymd(day(i))+"|"+(c+1)+"|"+h;
+const isPast=(i,h)=>i===0&&h<=istNow().h;
+const authErr=()=>new Error("auth");
+
+/* ---------- network ---------- */
+async function jf(url,opt){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await fetch(url,Object.assign({credentials:"omit",cache:"no-store",referrerPolicy:"strict-origin-when-cross-origin",signal:ctl.signal},opt));
+    let j={};try{j=await r.json()}catch(e){}
+    if(!r.ok){const er=j&&j.error||{},e=new Error(er.message||("HTTP "+r.status));e.http=r.status;e.status=er.status||"";throw e}
+    return j;
+  }finally{clearTimeout(to)}
+}
+const post=(url,o)=>jf(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
+function needConfig(){if(!FB_PROJECT||!FB_KEY||FB_KEY.indexOf("PASTE")===0)throw new Error("setup")}
+
+/* ---------- session (only a refresh token is stored on the phone, never the passcode) ---------- */
+function persist(){try{(rem?localStorage:sessionStorage).setItem(KEY,JSON.stringify({r:S.refresh,u:until,rem:rem,e:email}))}catch(e){}}
+function clearStore(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}}
+function takeTokens(id,refresh,secs){S=S||{};S.id=id;S.refresh=refresh;S.idExp=Date.now()+(+secs)*1000-60000}
+async function signIn(mail,pass){
+  needConfig();
+  const j=await post(AUTH+"signInWithPassword?key="+enc(FB_KEY),{email:mail,password:pass,returnSecureToken:true});
+  takeTokens(j.idToken,j.refreshToken,j.expiresIn);email=String(j.email||mail).toLowerCase();
+}
+async function refreshTok(){
+  try{
+    const j=await jf(TOKEN_URL+"?key="+enc(FB_KEY),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+enc(S.refresh)});
+    takeTokens(j.id_token,j.refresh_token,j.expires_in);persist();
+  }catch(e){if(e.http)throw authErr();throw e}
+}
+async function bearer(){
+  if(!S)throw authErr();
+  if(rem&&until&&Date.now()>until)throw authErr();
+  if(!S.id||Date.now()>=S.idExp)await refreshTok();
+  return S.id;
+}
+async function fs(method,path,body,qs){
+  const id=await bearer();
+  return jf(FS+path+(qs?"?"+qs:""),{method:method,headers:Object.assign({Authorization:"Bearer "+id},body?{"Content-Type":"application/json"}:{}),body:body?JSON.stringify(body):undefined});
+}
+
+/* ---------- booked slots: one document, public/booked, field "slots" = ["2026-12-23|1|17", ...] ---------- */
+const today=()=>{const n=istNow();return n.y+"-"+String(n.m).padStart(2,"0")+"-"+String(n.d).padStart(2,"0")};
+async function getDoc(){
+  try{
+    const j=await fs("GET","/public/booked");
+    const v=(j.fields&&j.fields.slots&&j.fields.slots.arrayValue&&j.fields.slots.arrayValue.values)||[];
+    return{slots:v.map(x=>x.stringValue).filter(x=>typeof x==="string"),t:j.updateTime||null};
+  }catch(e){if(e.http===404)return{slots:[],t:null};throw e}
+}
+function putSlots(slots,t){
+  const body={fields:{slots:{arrayValue:{values:slots.map(s=>({stringValue:s}))}}}};
+  return fs("PATCH","/public/booked",body,"updateMask.fieldPaths=slots&"+(t?"currentDocument.updateTime="+enc(t):"currentDocument.exists=false"));
+}
+async function setSlot(k,on){
+  for(let i=0;i<4;i++){
+    const d=await getDoc(),set=new Set(d.slots.filter(x=>x.slice(0,10)>=today()));   /* also drops past days */
+    on?set.add(k):set.delete(k);
+    try{await putSlots(Array.from(set).sort(),d.t);return}
+    catch(e){if(e.status==="FAILED_PRECONDITION"||e.status==="ABORTED"||e.status==="ALREADY_EXISTS"||e.http===409||e.http===412)continue;throw e}   /* someone else saved first: try again */
+  }
+  throw new Error("busy");
+}
+function logEv(action,detail){try{fs("POST","/log",{fields:{ts:{timestampValue:new Date().toISOString()},action:{stringValue:String(action).slice(0,29)},detail:{stringValue:String(detail).slice(0,119)},by:{stringValue:email}}}).catch(()=>{})}catch(e){}}
+
+/* ---------- ui ---------- */
+function errText(e){
+  const m=String(e&&e.message||""),st=String(e&&e.status||"");
+  if(m==="setup")return"Staff app is not set up yet (Firebase details missing).";
+  if(m==="auth")return"Session ended. Please unlock again.";
+  if(m==="busy")return"Someone else is saving too. Please try again.";
+  if(/INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_EMAIL|MISSING_EMAIL/.test(m))return"Wrong email or passcode.";
+  if(/TOO_MANY_ATTEMPTS/.test(m))return"Too many wrong tries. Please wait a while and try again.";
+  if(/USER_DISABLED/.test(m))return"This account is disabled.";
+  if(/WEAK_PASSWORD/.test(m))return"New passcode is too weak.";
+  if(/API key|API_KEY/i.test(m))return"Setup problem: the API key is not accepted.";
+  if(e&&(e.http===403||st==="PERMISSION_DENIED"))return"Not allowed. This email is not on the staff list.";
+  if(e&&e.http)return"Server error. Please try again.";
+  return"No connection. Please try again.";
+}
+function toast(msg,opt){opt=opt||{};clearTimeout(toastT);const t=$("toast");t.hidden=false;t.classList.toggle("bad",!!opt.bad);$("tmsg").textContent=msg;$("undo").hidden=!opt.undo;lastUndo=opt.undo||null;toastT=setTimeout(()=>{t.hidden=true;lastUndo=null},opt.undo?6000:3500)}
+function chips(el,items,k){const sl=el.scrollLeft;el.textContent="";
+  items.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.setAttribute("aria-pressed",String(sel[k]===i));
+    b.addEventListener("click",()=>{sel[k]=i;render();const a=el.querySelector('[aria-pressed="true"]');if(a)a.focus({preventScroll:true})});el.appendChild(b)});el.scrollLeft=sl}
+function render(){
+  chips($("dates"),Array.from({length:DAYS},(_,i)=>i?dl(day(i)):"Today"),"d");chips($("courts"),COURTS,"c");
+  const s=$("slots");s.textContent="";const cl=closed(sel.d);$("closed").hidden=!cl;
+  (cl?[]:HOURS).forEach(h=>{
+    const b=document.createElement("button"),bk=BK.has(key(sel.d,sel.c,h)),past=isPast(sel.d,h),t=document.createElement("span"),label=fmtH(h)+" to "+fmtH(h+1);
+    b.type="button";b.className="slot"+(bk?" bk":"");t.className="t";t.textContent=label;b.appendChild(t);
+    const m=document.createElement("small");m.textContent=bk?"Booked":past?"Passed":"Open";b.appendChild(m);
+    b.disabled=past&&!bk;b.setAttribute("aria-pressed",String(bk));b.setAttribute("aria-label",label+", "+(bk?"booked":past?"time has passed":"open"));
+    b.addEventListener("click",()=>toggle(sel.d,sel.c,h,b));s.appendChild(b)});
+}
+function fail(e){if(e.message==="auth"){lockApp(errText(e));return}toast(errText(e),{bad:true})}
+async function toggle(d,c,h,btn){
+  if(busy)return;const k=key(d,c,h),was=BK.has(k),next=!was;busy=true;btn.classList.add("busy");
+  try{await setSlot(k,next);next?BK.add(k):BK.delete(k);render();
+    const lab=dl(day(d))+", "+fmtH(h)+", "+COURTS[c];logEv(next?"booked":"opened",ymd(day(d))+" "+h+":00 court "+(c+1));
+    toast((next?"Booked: ":"Opened: ")+lab,{undo:()=>revert(d,c,h,was)})}
+  catch(e){fail(e)}finally{busy=false;btn.classList.remove("busy")}
+}
+async function revert(d,c,h,state){if(busy)return;busy=true;
+  try{const k=key(d,c,h);await setSlot(k,state);state?BK.add(k):BK.delete(k);render();logEv(state?"booked":"opened","undo "+ymd(day(d))+" "+h+":00 court "+(c+1));toast("Undone.")}
+  catch(e){fail(e)}finally{busy=false}}
+async function load(quiet){
+  try{const d=await getDoc();BK=new Set(d.slots);render();$("status").textContent="Tap a slot to mark it booked. Tap again to open it."}
+  catch(e){if(e.message==="auth"){lockApp(errText(e));return}if(!quiet)toast(errText(e),{bad:true});$("status").textContent="Could not refresh. Showing the last list."}
+}
+function show(on){$("login").hidden=on;$("app").hidden=!on;if(!on){$("pass").value="";$("cur").value="";$("nw").value="";$("cperr").textContent="";$("cp").open=false}}
+function lockApp(msg){S=null;email="";BK=new Set();clearStore();show(false);$("lerr").textContent=msg||""}
+async function unlock(mail,pass,stay){
+  $("lerr").textContent="";$("lbtn").disabled=true;
+  try{
+    S=null;await signIn(mail,pass);rem=stay;until=stay?Date.now()+STAY_MS:0;persist();lastAct=Date.now();try{localStorage.setItem(KEY+"_email",email)}catch(e){}
+    const d=await getDoc();BK=new Set(d.slots);show(true);render();logEv("login",stay?"stay unlocked":"session");
+  }catch(e){S=null;email="";clearStore();$("lerr").textContent=errText(e)}
+  finally{$("lbtn").disabled=false;$("pass").value=""}
+}
+async function changePass(){
+  const cur=$("cur").value,nw=$("nw").value,er=$("cperr");er.textContent="";
+  if(!cur){er.textContent="Enter your current passcode.";return}
+  if(nw.length<10){er.textContent="New passcode must be at least 10 characters.";return}
+  if(nw===cur){er.textContent="New passcode must be different.";return}
+  $("cpbtn").disabled=true;
+  try{
+    await signIn(email,cur);                             /* fresh login proves it is you */
+    const j=await post(AUTH+"update?key="+enc(FB_KEY),{idToken:S.id,password:nw,returnSecureToken:true});
+    takeTokens(j.idToken,j.refreshToken,j.expiresIn);persist();    /* old refresh tokens on other phones stop working */
+    logEv("passcode_changed","other phones logged out");
+    $("cur").value="";$("nw").value="";$("cp").open=false;toast("Passcode changed. Other phones are logged out.");
+  }catch(e){er.textContent=errText(e)}
+  finally{$("cpbtn").disabled=false}
+}
+$("lf").addEventListener("submit",e=>{e.preventDefault();const m=$("email").value.trim().toLowerCase(),p=$("pass").value;
+  if(!m||m.indexOf("@")<1){$("lerr").textContent="Please enter your staff email.";$("email").focus();return}
+  if(!p){$("lerr").textContent="Please enter the passcode.";return}unlock(m,p,$("rem").checked)});
+try{$("email").value=localStorage.getItem(KEY+"_email")||""}catch(e){}
+$("refresh").addEventListener("click",()=>load(false));$("lock").addEventListener("click",()=>lockApp(""));
+$("undo").addEventListener("click",()=>{const f=lastUndo;$("toast").hidden=true;if(f)f()});
+$("cpbtn").addEventListener("click",changePass);
+
+/* ---- auto lock: without "stay unlocked", lock after 5 minutes away or idle ---- */
+["pointerdown","keydown","scroll"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
+function idleCheck(){if(S&&!rem&&Date.now()-lastAct>IDLE_MS)lockApp("Locked after 5 minutes. Please unlock again.")}
+setInterval(idleCheck,15000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;idleCheck();if(S)load(true)});
+setInterval(()=>{if(!document.hidden&&S&&!busy)load(true)},45000);
+
+/* ---- restore an earlier session ---- */
+(function(){
+  for(const st of [localStorage,sessionStorage]){
+    try{const o=JSON.parse(st.getItem(KEY)||"null");
+      if(o&&o.r&&(!o.rem||o.u>Date.now())){S={refresh:o.r,id:"",idExp:0};email=o.e||"";rem=!!o.rem;until=o.u||0;
+        getDoc().then(d=>{BK=new Set(d.slots);show(true);render()}).catch(e=>{S=null;if(e.message==="auth"||e.http)clearStore();if(e.message!=="auth")$("lerr").textContent=errText(e)});return}
+    }catch(e){}
+  }
+})();
+})();
+</script>
+</body>
+</html>
